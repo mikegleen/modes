@@ -28,7 +28,8 @@ def one_file(parentpath, filename):
     face = m[3] if m[3] else ''
     fn = f'{m[1]}{page:03}{face}.jpg'
     newfullpath = os.path.join(parentpath, fn)
-    print(oldfullpath, '-->', newfullpath)
+    if oldfullpath != newfullpath or _args.verbose > 1:
+        print(oldfullpath, '-->', newfullpath)
     if _args.rename:
         os.rename(oldfullpath, newfullpath)
 

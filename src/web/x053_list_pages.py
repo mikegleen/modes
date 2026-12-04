@@ -77,7 +77,10 @@ def pad_page_number(prefix, suffix, accn, subnum, subnum_ab, pagenum, pagenum_ab
 
 def unpad_page_number(filename: str):
     # Remove the padding from the page number.
-    filename = filename.removeprefix(COLLECTION_PREFIX)
+    mustprepend = False
+    if filename.startswith(COLLECTION_PREFIX):
+        filename = filename.removeprefix(COLLECTION_PREFIX)
+        mustprepend = True
     prefix, suffix = os.path.splitext(filename)
     # parse_prefix has already been called once so it shouldn't raise an exception
     (accn, subn, subn_ab, page, page_ab, modes_key1,
@@ -89,7 +92,10 @@ def unpad_page_number(filename: str):
         denormed_filename = f'{parta}{"-" if partb else ""}{partb}'
     else:
         denormed_filename = accn  # simple accession number
-    return COLLECTION_PREFIX + denormed_filename + suffix
+    if mustprepend or not _args.noprefix:
+        return COLLECTION_PREFIX + denormed_filename + suffix
+    else:
+        return denormed_filename + suffix
 
 
 def one_file(filename):
@@ -200,6 +206,11 @@ def getparser():  # called either by getargs or sphinx
                         each subnumber is assumed to have its own Modes Object
                         element group. This means that you will be unable to
                         mix the two different modes in a single batch.''')
+    parser.add_argument('-n', '--noprefix', action='store_true',
+                        help=f'''Normally, "{COLLECTION_PREFIX}" is
+    prepended to the filename. This option inhibits that. If a filename starts with that
+    prefix, it will be preserved.
+    ''')
     parser.add_argument('-v', '--verbose', type=int, default=1, help='''
         Set the verbosity. The default is 1 which prints summary information.
         ''')
