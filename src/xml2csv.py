@@ -38,7 +38,9 @@ def trace(level, template, *args, color=None):
 def opencsvwriter(filename, delimiter):
     encoding = 'utf-8-sig' if _args.bom else 'utf-8'
     csvfile = open(filename, 'w', encoding=encoding)
-    outcsv = csv.writer(csvfile, delimiter=delimiter, lineterminator=_args.lineterminator)
+    # print(f"{_args.lineterminator=}")
+    lt = _args.lineterminator.replace('\\n', '\n').replace('\\r', '\r')
+    outcsv = csv.writer(csvfile, delimiter=delimiter, lineterminator=lt)
     trace(1, 'Output: {}', filename)
     return outcsv, csvfile
 
