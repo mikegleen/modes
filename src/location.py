@@ -621,7 +621,7 @@ def main():
         deltafile.write(b'</Interchange>')
     if not _args.short:  # Skip warning if only processing one object.
         for nidnum in newlocs:
-            trace(1, '{}: In CSV but not XML, ignored.', nd.denormalize_id(nidnum))
+            trace(1, '{}: In CSV but not XML, ignored.', nd.denormalize_id(nidnum), color=Fore.RED)
 
 
 def add_arguments(parser, command):
