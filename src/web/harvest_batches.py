@@ -11,6 +11,7 @@ from utl.normalize import sphinxify
 
 PREFIX = 'collection_'
 
+
 def trace(level, template, *args):
     if verbose >= level:
         print(template.format(*args))
@@ -76,6 +77,7 @@ def main(webdir):
         folderpath = os.path.join(webdir, folder)
         if os.path.isdir(folderpath):
             harvest(folderpath)
+
 
 calledfromsphinx = True
 if __name__ == '__main__':
