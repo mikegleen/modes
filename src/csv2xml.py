@@ -83,6 +83,25 @@ def create_items(doc, elt, root, text):
     numberofitems.text = str(itemnumber)
 
 
+def create_reproductions(doc, elt, text):
+    """
+    :param doc: the Items document from the config
+    :param elt: the element created from the xpath
+    :param text: The descriptions joined by the delimiter usually "|"
+    :return: None
+    """
+    oldreproductions = elt.findall('Reproduction')
+    for reproduction in oldreproductions:
+        elt.remove(reproduction)
+    if not text:
+        return
+    filenametexts = text.split(doc[Stmt.MULTIPLE_DELIMITER])
+    for text in filenametexts:
+        reproduction = ET.SubElement(elt, 'Reproduction')
+        filename = ET.SubElement(reproduction, 'Filename')
+        filename.text = text
+
+
 def get_object_from_file(templatefilepath):
     """
     :param templatefilepath: The path from the --template parameter or the csv
@@ -153,6 +172,8 @@ def store(xpath: str, doc, template, accnum, text):
         return
     if cmd == Cmd.ITEMS:
         create_items(doc, elt, template, text)
+    elif cmd == Cmd.REPRODUCTION_LIST:
+        create_reproductions(doc, elt, text)
     else:
         elt.text = text
     if Stmt.DATE in doc:
