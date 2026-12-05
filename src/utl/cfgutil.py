@@ -66,6 +66,7 @@ class Cmd:
     KEYWORD = 'keyword'
     LOCATION = 'location'
     REPRODUCTION = 'reproduction'
+    REPRODUCTION_LIST = 'reproduction_list'
     # "IF" commands follow:
     IF = 'if'  # if text is present
     IFCOLUMNEQ = 'ifcolumneq'  # csv2xml only
