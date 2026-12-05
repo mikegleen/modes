@@ -63,7 +63,7 @@ def onefile(infile_name: str, outfile_name: str, mtime: float,
     t1 = time.perf_counter()
     record_tag = get_record_tag(infile_name)
     is_template = True if record_tag == 'template' else False
-    trace(1, 'file {}, record_tag={}', infile_name, record_tag)
+    trace(2, 'file {}, record_tag={}', infile_name, record_tag)
 
     infile = open(infile_name, encoding=_args.input_encoding)
     outfile = open(outfile_name, 'wb')
@@ -116,7 +116,7 @@ def onefile(infile_name: str, outfile_name: str, mtime: float,
     else:
         outfile.write(b'</Interchange>')
     infile.close()
-    print(f'updating {outfile_name=}')
+    trace(2, f'updating {outfile_name=}')
     outfile.close()
     # Set the destination modification time to the same as the source file so
     # that subsequent executions of this program don't copy the output file
@@ -248,5 +248,6 @@ if __name__ == '__main__':
     if len(sys.argv) == 1:
         sys.argv.append('-h')
     _args = getargs(sys.argv)
-    trace(2, 'Begin sync, verbose={}, parent_dir={}', _args.verbose, _args.parent_dir)
+    trace(1, 'Begin sync_xml, verbose={}, parent_dir={}', _args.verbose, _args.parent_dir)
     main()
+    trace(1, 'End sync_xml')
