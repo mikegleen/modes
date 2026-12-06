@@ -1,5 +1,5 @@
 goawk -i 'csv header' 'BEGIN{print "Serial,hxw"}
                     {if (! $3)
-                        print @"Serial"
+                        printf "JB1119.%s\n", @"Serial"
                      else
-                        printf "%s,%s x %s mm\n", @"Serial", @"height", @"width"}' $1
+                        printf "JB1119.%s,%s x %s mm\n", @"Serial", @"height", @"width"}' $1
